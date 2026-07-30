@@ -1,0 +1,98 @@
+<div class="container">
+  <h2>Gestión de reservas</h2>
+
+  <form [formGroup]="formulario" (ngSubmit)="guardarReserva()" class="card">
+    <h3>{{ editando ? 'Editar reserva' : 'Registrar reserva' }}</h3>
+
+    <div class="grid">
+      <div>
+        <label>Nombre responsable</label>
+        <input formControlName="nombre_responsable" />
+      </div>
+      <div>
+        <label>Correo responsable</label>
+        <input formControlName="correo_responsable" />
+      </div>
+      <div>
+        <label>Aula</label>
+        <input formControlName="aula" />
+      </div>
+      <div>
+        <label>Fecha</label>
+        <input type="date" formControlName="fecha_reserva" />
+      </div>
+      <div>
+        <label>Hora inicio</label>
+        <input type="time" formControlName="hora_inicio" />
+      </div>
+      <div>
+        <label>Hora fin</label>
+        <input type="time" formControlName="hora_fin" />
+      </div>
+      <div>
+        <label>Cantidad participantes</label>
+        <input type="number" formControlName="cantidad_participantes" />
+      </div>
+      <div>
+        <label>Estado</label>
+        <select formControlName="estado">
+          <option *ngFor="let estado of estados" [value]="estado">{{ estado }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label>Motivo</label>
+      <textarea formControlName="motivo"></textarea>
+    </div>
+
+    <div class="acciones">
+      <button type="submit">{{ editando ? 'Actualizar' : 'Guardar' }}</button>
+      <button type="button" (click)="resetFormulario()">Cancelar</button>
+    </div>
+  </form>
+
+  <div class="filtro">
+    <label>Filtrar por estado</label>
+    <select [(ngModel)]="filtroEstado" (change)="aplicarFiltro()" name="estadoFiltro">
+      <option value="">Todos</option>
+      <option value="pendiente">Pendiente</option>
+      <option value="aprobada">Aprobada</option>
+      <option value="cancelada">Cancelada</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Responsable</th>
+        <th>Correo</th>
+        <th>Aula</th>
+        <th>Fecha</th>
+        <th>Hora inicio</th>
+        <th>Hora fin</th>
+        <th>Participantes</th>
+        <th>Estado</th>
+        <th>Motivo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let reserva of reservas">
+        <td>{{ reserva.nombre_responsable }}</td>
+        <td>{{ reserva.correo_responsable }}</td>
+        <td>{{ reserva.aula }}</td>
+        <td>{{ reserva.fecha_reserva }}</td>
+        <td>{{ reserva.hora_inicio }}</td>
+        <td>{{ reserva.hora_fin }}</td>
+        <td>{{ reserva.cantidad_participantes }}</td>
+        <td>{{ reserva.estado }}</td>
+        <td>{{ reserva.motivo }}</td>
+        <td>
+          <button (click)="editarReserva(reserva)">Editar</button>
+          <button (click)="eliminarReserva(reserva.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
